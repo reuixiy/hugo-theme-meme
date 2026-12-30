@@ -20,6 +20,8 @@ jobs:
           mv content/post content/posts
           sed -i 's/posts/post/g' content/posts/_index.md
           mkdir content/about && mv content/about.md content/about/_index.md
+          # Removed from Hugo v0.156.0
+          sed -i '/twitter_simple/d' content/posts/rich-content.md
           mkdir -p themes/meme
 
       - name: 'Check out MemE into themes/meme folder'
