@@ -23,38 +23,20 @@
             "misskey" "share?text={text}"
     -}}
     <body data-projects="{{ $projects | jsonify }}">
+        {{- /* Suggestions only: the software of any other instance is detected via NodeInfo */ -}}
         {{
-            $domains := slice
-                (dict "domain" "mastodon.social" "softwarename" "mastodon" "score" "100" "active_users_monthly" "1000")
-                (dict "domain" "fedibird.com" "softwarename" "fedibird" "score" "100" "active_users_monthly" "1000")
-                (dict "domain" "lemmy.world" "softwarename" "lemmy" "score" "100" "active_users_monthly" "1000")
-                (dict "domain" "kbin.social" "softwarename" "kbin" "score" "100" "active_users_monthly" "1000")
-                (dict "domain" "pixelfed.social" "softwarename" "pixelfed" "score" "100" "active_users_monthly" "1000")
-                (dict "domain" "micro.blog" "softwarename" "microdotblog" "score" "100" "active_users_monthly" "1000")
-                (dict "domain" "misskey.io" "softwarename" "misskey" "score" "100" "active_users_monthly" "1000")
-                (dict "domain" "bookwyrm.social" "softwarename" "bookwyrm" "score" "100" "active_users_monthly" "1000")
-                (dict "domain" "diasp.org" "softwarename" "diaspora" "score" "100" "active_users_monthly" "1000")
+            $instances := dict
+                "diasp.org" "diaspora"
+                "fedibird.com" "fedibird"
+                "kbin.social" "kbin"
+                "lemmy.world" "lemmy"
+                "mastodon.social" "mastodon"
+                "micro.blog" "microdotblog"
+                "misskey.io" "misskey"
         -}}
-        {{ if .Site.Params.fetchFediverseInstances -}}
-            {{ with try (resources.GetRemote "https://api.fediverse.observer/"  (dict
-                "method" "post"
-                "body" `{"query": "{nodes(softwarename: \"\"){softwarename domain score active_users_monthly}}"}`
-                "headers" (dict
-                    "Content-Type" "application/json"
-                )
-            )) -}}
-                {{ with .Err -}}
-                    {{ warnf "Failed retrieving the list of Fediverse instances: %s" . -}}
-                {{ else -}}
-                    {{ $domains = sort (.Value | unmarshal).data.nodes "domain" -}}
-                {{ end -}}
-            {{ end -}}
-        {{ end -}}
         <datalist id="fediverse-domains">
-            {{ range $domains -}}
-                {{ if and .softwarename (isset $projects .softwarename) (gt .score 90) (gt .active_users_monthly 10) -}}
-                    <option data-project="{{ .softwarename }}">{{ .domain }}</option>
-                {{ end -}}
+            {{ range $domain, $software := $instances -}}
+                <option data-project="{{ $software }}">{{ $domain }}</option>
             {{ end -}}
         </datalist>
         <div class="container">
