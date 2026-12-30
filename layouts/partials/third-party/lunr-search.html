@@ -1,11 +1,11 @@
 {{- $src := partial "utils/lib.html" (dict "$" . "type" "lunr") -}}
 {{- $srcTinyseg := partial "utils/lib.html" (dict "$" . "type" "lunr-tinyseg") -}}
 {{- $srcStemmer := partial "utils/lib.html" (dict "$" . "type" "lunr-stemmer") -}}
-{{- $srcLang := partial "utils/lib.html" (dict "$" . "type" "lunr-lang" "lang" .Site.Language.Lang) -}}
+{{- $srcLang := partial "utils/lib.html" (dict "$" . "type" "lunr-lang" "lang" .Site.Language.Name) -}}
 
 {{- $scripts := slice $src -}}
-{{- if ne .Site.Language.Lang "en" -}}
-    {{- $lang := substr .Site.Language.Lang 0 2 -}}
+{{- if ne .Site.Language.Name "en" -}}
+    {{- $lang := substr .Site.Language.Name 0 2 -}}
     {{- $supported := slice "ar" "da" "de" "du" "es" "fi" "fr" "hu" "it" "ja" "nl" "no" "pt" "ro" "ru" "sv" "tr" "vi" -}}
     {{- if in $supported $lang -}}
         {{- if eq $lang "ja" -}}
@@ -14,7 +14,7 @@
         {{- $scripts = union $scripts (slice $srcStemmer) -}}
         {{- $scripts = union $scripts (slice $srcLang) -}}
     {{- else -}}
-        {{- warnf "The site language %q isn't supported by lunr, the search results might be suboptimal. Supported languages are: %q" .Site.Language.Lang $supported -}}
+        {{- warnf "The site language %q isn't supported by lunr, the search results might be suboptimal. Supported languages are: %q" .Site.Language.Name $supported -}}
     {{- end -}}
 {{- end -}}
 

@@ -1,22 +1,22 @@
-@if variable-exists("fontFamilySiteBrand") {
+@if meta.variable-exists("fontFamilySiteBrand") {
     .site-brand {
         font-family: $fontFamilySiteBrand;
     }
 }
 
-@if variable-exists("fontFamilyMenu") {
+@if meta.variable-exists("fontFamilyMenu") {
     .menu {
         font-family: $fontFamilyMenu;
     }
 }
 
-@if variable-exists("fontFamilyTitle") {
+@if meta.variable-exists("fontFamilyTitle") {
     .list-title, .term-title, .list-year, .list-month, .post-title, .post-subtitle, .related-title, .post-nav, thead, dt {
         font-family: $fontFamilyTitle;
     }
 }
 
-@if variable-exists("fontFamilyHeadings") {
+@if meta.variable-exists("fontFamilyHeadings") {
     .post-body {
         h1, h2, h3, h4, h5, h6 {
             font-family: $fontFamilyHeadings;
@@ -27,37 +27,37 @@
     }
 }
 
-@if variable-exists("fontFamilyCode") {
+@if meta.variable-exists("fontFamilyCode") {
     code, pre, sup, .post-meta, .updated-badge, .post-gitinfo, .minimal-footer, .minimal-footer-about, .busuanzi-site-uv-and-pv, .copy-button {
         font-family: $fontFamilyCode;
     }
 }
 
-@if variable-exists("fontFamilyQuote") {
+@if meta.variable-exists("fontFamilyQuote") {
     blockquote {
         font-family: $fontFamilyQuote;
     }
 }
 
-@if variable-exists("fontFamilyTOC") {
+@if meta.variable-exists("fontFamilyTOC") {
     .contents {
         font-family: $fontFamilyTOC;
     }
 }
 
-@if variable-exists("fontFamilyCaption") {
+@if meta.variable-exists("fontFamilyCaption") {
     .caption {
         font-family: $fontFamilyCaption;
     }
 }
 
-@if variable-exists("fontFamilyFooter") {
+@if meta.variable-exists("fontFamilyFooter") {
     .footer {
         font-family: $fontFamilyFooter;
     }
 }
 
-@if variable-exists("fontFamilyBody") {
+@if meta.variable-exists("fontFamilyBody") {
     body {
         font-family: $fontFamilyBody;
     }

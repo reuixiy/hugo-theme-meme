@@ -30,12 +30,14 @@ Internet Explorer does not support CSS variables.
 
 https://gohugo.io/getting-started/quick-start/
 
-### Install Hugo (`extended` version)
+### Install Hugo and Dart Sass
+
+MemE needs Hugo v0.158.0 or later, and [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) to compile the styles.
 
 For Arch Linux users:
 
 ```sh
-~ $ sudo pacman -S hugo
+~ $ sudo pacman -S hugo dart-sass
 ~ $ hugo new site blog
 ```
 

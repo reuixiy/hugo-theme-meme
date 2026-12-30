@@ -90,7 +90,7 @@ blockquote {
     float: left;
     font-size: $fontSize * 3;
     margin-right: $lineHeight * $fontSize - $fontSize;
-    margin-top: $fontSize / $lineHeight;
+    margin-top: math.div($fontSize, $lineHeight);
     line-height: $lineHeight * $fontSize;
 }
 
@@ -161,7 +161,7 @@ ol, ul {
     }
     .anchor-link {
         opacity: var(--anchor-opacity);
-        transition: all ($duration / 2);
+        transition: all math.div($duration, 2);
     }
     .post {
         h1, h2, h3, h4, h5, h6, .anchor-link {
@@ -205,7 +205,7 @@ dd {
 }
 
 code {
-    padding: ($fontSize / 8) ($fontSize / 4);
+    padding: math.div($fontSize, 8) math.div($fontSize, 4);
     background-color: alpha(var(--color-contrast-lower), 0.5);
     font-size: 80%;
 }

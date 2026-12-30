@@ -1,3 +1,25 @@
+{{- /*
+    Partials are inlined here instead of using Sass `@import` (deprecated in Dart Sass),
+    so that variables stay visible to every file, including the site's custom SCSS.
+*/ -}}
+{{- define "include" -}}
+    {{- $file := printf "scss/%s.scss" . -}}
+    {{- with resources.Get $file -}}
+        {{- .Content | printf "%s\n" -}}
+    {{- else -}}
+        {{- errorf "SCSS file not found: %q" $file -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* `@use` rules must precede all other rules, so hoist the ones in the custom SCSS */ -}}
+{{- $custom := "" -}}
+{{- with resources.Get "scss/custom/_custom.scss" }}{{ $custom = .Content }}{{ end -}}
+{{- $useRE := `(?m)^[ \t]*@use[ \t][^;]+;` -}}
+{{- $uses := slice `@use "sass:math";` `@use "sass:meta";` `@use "sass:string";` -}}
+{{- range findRE $useRE $custom }}{{ $uses = $uses | append (trim . " \t") }}{{ end -}}
+{{- $custom = replaceRE $useRE "" $custom -}}
+{{- range uniq $uses }}{{ printf "%s\n" . }}{{ end -}}
+
 {{ with .Site.Params.fontSize | default 16 }}
     $fontSize: {{ . }}px;
 {{ end }}
@@ -80,16 +102,16 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
 // Utilities
 
-@import "utils/functions";
-@import "utils/mixins";
+{{ template "include" "utils/_functions" }}
+{{ template "include" "utils/_mixins" }}
 
 
 // Base
 
-@import "base/base";
+{{ template "include" "base/_base" }}
 
 {{ if .Site.Params.customizeScrollbar }}
-    @import "base/scrollbar";
+    {{ template "include" "base/_scrollbar" }}
 {{ end }}
 
 
@@ -135,12 +157,12 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
     $fontFamilyBody: {{ $glyph }}{{ . }};
 {{ end }}
 
-@import "base/font-family";
+{{ template "include" "base/_font-family" }}
 
 // Chinese Punctuation Glyph Correction
 
 {{ if .Site.Params.enableChinesePunctuationGlyphCorrection }}
-    @import "base/glyph-correction";
+    {{ template "include" "base/_glyph-correction" }}
 
     // Magic adjustment for zh-cn
     .drop-cap {
@@ -151,13 +173,13 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 // Emphasis Point
 
 {{ if .Site.Params.enableEmphasisPoint }}
-    @import "base/emphasis-point";
+    {{ template "include" "base/_emphasis-point" }}
 {{ end }}
 
 // Paragraph Indents
 
 {{ if .Site.Params.enableParagraphIndent }}
-    @import "base/indent";
+    {{ template "include" "base/_indent" }}
 {{ end }}
 
 
@@ -192,7 +214,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
     $enableHighlight: false;
 {{ end }}
 
-@import "themes/light";
+{{ template "include" "themes/_light" }}
 
 // Dark Mode
 
@@ -212,8 +234,8 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
         {{ end }}
     {{ end }}
 
-    @import "themes/dark";
-    @import "components/theme-switcher";
+    {{ template "include" "themes/_dark" }}
+    {{ template "include" "components/_theme-switcher" }}
 {{ end }}
 
 
@@ -235,10 +257,10 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
         $siteBrandFontColor: {{ .Site.Params.siteBrandFontColor }};
     {{ end }}
 
-    @import 'layout/header';
+    {{ template "include" "layout/_header" }}
 
     {{ if and (eq .Site.Params.headerLayout "flex") .Site.Params.enableNavToggle }}
-        @import 'components/nav-toggle';
+        {{ template "include" "components/_nav-toggle" }}
     {{ end }}
 {{ end }}
 
@@ -246,7 +268,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 // Menu Bar
 
 {{ if or .Site.Params.enableMenu (eq .Site.Params.headerLayout "flex") }}
-    @import 'layout/menu';
+    {{ template "include" "layout/_menu" }}
 {{ end }}
 
 
@@ -259,7 +281,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
     $listDatePosition: left;
 {{ end }}
 
-@import "layout/list";
+{{ template "include" "layout/_list" }}
 
 
 // Single Page
@@ -276,7 +298,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
     $footnoteReturnLinkIcon: false;
 {{ end }}
 
-@import "layout/single";
+{{ template "include" "layout/_single" }}
 
 
 // Footer
@@ -292,30 +314,30 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
         $iconAnimation: false;
     {{ end }}
 
-    @import "layout/footer";
+    {{ template "include" "layout/_footer" }}
 {{ end }}
 
 
 // Components
 
 {{ if and hugo.IsMultilingual .Site.Params.enableLangToggle }}
-    @import "components/multilingual";
+    {{ template "include" "components/_multilingual" }}
 {{ end }}
 
 {{ if or .Site.Params.enablePostMeta .Site.Params.enablePostMetaInHome }}
-    @import "components/post-meta";
+    {{ template "include" "components/_post-meta" }}
 {{ end }}
 
 {{ if .Site.Params.enablePostCopyright }}
-    @import "components/post-copyright";
+    {{ template "include" "components/_post-copyright" }}
 {{ end }}
 
 {{ if .Site.Params.enablePostUpdatedBadge }}
-    @import "components/updated-badge";
+    {{ template "include" "components/_updated-badge" }}
 {{ end }}
 
 {{ if .Site.Params.enablePostGitInfo }}
-    @import "components/post-gitinfo";
+    {{ template "include" "components/_post-gitinfo" }}
 {{ end }}
 
 {{ if .Site.Params.enablePostShare }}
@@ -337,31 +359,31 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
         $shareViaQRCode: false;
     {{ end }}
 
-    @import "components/post-share";
+    {{ template "include" "components/_post-share" }}
 {{ end }}
 
 {{ if .Site.Params.enableRelatedPosts }}
-    @import "components/related-posts";
+    {{ template "include" "components/_related-posts" }}
 {{ end }}
 
 {{ if .Site.Params.enablePostTags }}
-    @import "components/post-tags";
+    {{ template "include" "components/_post-tags" }}
 {{ end }}
 
 {{ if .Site.Params.enableMinimalFooter }}
-    @import "components/minimal-footer";
+    {{ template "include" "components/_minimal-footer" }}
 {{ end }}
 
 {{ if .Site.Params.enableAboutPageMinimalFooter }}
-    @import "components/minimal-footer-about";
+    {{ template "include" "components/_minimal-footer-about" }}
 {{ end }}
 
 {{ if .Site.Params.enablePostNav }}
-    @import "components/post-nav";
+    {{ template "include" "components/_post-nav" }}
 {{ end }}
 
 {{ if .Site.Params.enableComments }}
-    @import "components/comments";
+    {{ template "include" "components/_comments" }}
 {{ end }}
 
 {{ if .Site.Params.enableBackToTop }}
@@ -371,15 +393,15 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
         $enableBackToTopAutoHide: false;
     {{ end }}
 
-    @import "components/back-to-top";
+    {{ template "include" "components/_back-to-top" }}
 {{ end }}
 
 {{ if .Site.Params.enableHighlight }}
-    @import "components/highlight";
+    {{ template "include" "components/_highlight" }}
 {{ end }}
 
 {{ if .Site.Params.enableSocials }}
-    @import "components/socials";
+    {{ template "include" "components/_socials" }}
 {{ end }}
 
 
@@ -388,7 +410,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 {{ if eq .Site.Params.homeLayout "poetry" }}
     $homeLinksPadding: {{ .Site.Params.homeLinksPadding }}em;
 
-    @import "pages/home-poetry";
+    {{ template "include" "pages/_home-poetry" }}
 {{ end }}
 
 {{ if eq .Site.Params.homeLayout "footage" }}
@@ -403,25 +425,25 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
     $homePoster: url({{ $homePoster }});
 
-    @import "pages/home-footage";
+    {{ template "include" "pages/_home-footage" }}
 {{ end }}
 
 {{ if eq .Site.Params.homeLayout "posts" }}
-    @import "pages/home-posts";
+    {{ template "include" "pages/_home-posts" }}
 {{ end }}
 
 
 // Categories Page
 
 {{ if .Site.Params.enableTree }}
-    @import "pages/tree-categories";
+    {{ template "include" "pages/_tree-categories" }}
 {{ end }}
 
 
 // Tags Page
 
 {{ if .Site.Params.enableTagCloud }}
-    @import "pages/tag-cloud";
+    {{ template "include" "pages/_tag-cloud" }}
 {{ end }}
 
 
@@ -438,7 +460,7 @@ $baseRelURL: "{{ "" | relURL | strings.TrimSuffix "/" }}";
 
 $fofPoster: url({{ $fofPoster }});
 
-@import "pages/404";
+{{ template "include" "pages/_404" }}
 
 
 // Third Party
@@ -446,14 +468,14 @@ $fofPoster: url({{ $fofPoster }});
 // Medium Zoom
 
 {{ if .Site.Params.enableMediumZoom }}
-    @import "third-party/medium-zoom";
+    {{ template "include" "third-party/_medium-zoom" }}
 {{ end }}
 
 // Busuanzi Site UV And PV
 
 {{ if .Site.Params.enableFooter }}
     {{ if and .Site.Params.displayBusuanziSiteUVAndPV (eq hugo.Environment "production") }}
-        @import "third-party/busuanzi";
+        {{ template "include" "third-party/_busuanzi" }}
     {{ end }}
 {{ end }}
 
@@ -461,7 +483,7 @@ $fofPoster: url({{ $fofPoster }});
 
 {{ if and (eq .Site.Params.headerLayout "flex") (or .Site.Params.enableLunrSearch .Site.Params.enableAlgoliaSearch) }}
     $enableSearch: true;
-    @import "components/search";
+    {{ template "include" "components/_search" }}
 {{ else }}
     $enableSearch: false;
 {{ end }}
@@ -477,23 +499,23 @@ $greaterWidth: null;
     $greaterWidth: $listWidth;
 }
 
-@import "base/max-width";
+{{ template "include" "base/_max-width" }}
 :root {
     --max-width: #{$maxWidth};
 }
-@import "base/responsive";
+{{ template "include" "base/_responsive" }}
 
 
 // Data Attributes
 
-@import "base/data-attributes";
+{{ template "include" "base/_data-attributes" }}
 
 
 // @supports()
 
-@import "base/supports";
+{{ template "include" "base/_supports" }}
 
 
 // Custom
 
-@import "custom/custom";
+{{ $custom }}

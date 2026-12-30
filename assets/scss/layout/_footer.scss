@@ -21,7 +21,7 @@
     margin: 0 0.25em 0.3em;
 }
 
-@if variable-exists("iconColor") {
+@if meta.variable-exists("iconColor") {
     .footer-icon {
         fill: $iconColor;
     }

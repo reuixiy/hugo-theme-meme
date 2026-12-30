@@ -34,12 +34,14 @@ IE（Internet Explorer）浏览器不支持 CSS 变量。
 
 https://gohugo.io/getting-started/quick-start/
 
-### 安装 Hugo（`extended` 扩展版）
+### 安装 Hugo 和 Dart Sass
+
+MemE 需要 Hugo v0.158.0 或更高版本，并使用 [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) 编译样式。
 
 对于 Arch Linux 的用户：
 
 ```sh
-~ $ sudo pacman -S hugo
+~ $ sudo pacman -S hugo dart-sass
 ~ $ hugo new site blog
 ```
 

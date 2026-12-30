@@ -1,7 +1,12 @@
 {{- $path := (strings.TrimPrefix "/" (printf `%s/css/meme.min.css` .Site.LanguagePrefix)) -}}
-{{- $options := (dict "targetPath" $path "outputStyle" "compressed") -}}
+{{- $options := (dict "transpiler" "dartsass" "targetPath" $path "outputStyle" "compressed") -}}
 
-{{- $style := resources.Get "scss/main.scss" | resources.ExecuteAsTemplate (printf "%s/styles/main-rendered.scss" .Lang) . | toCSS $options -}}
+{{- /* `main.scss` inlines the other SCSS files, so key its cache on their contents, or `hugo server` won't see changes */ -}}
+{{- $contents := slice -}}
+{{- range resources.Match "scss/**.scss" }}{{ $contents = $contents | append .Content }}{{ end -}}
+{{- $rendered := printf "%s/styles/%s/main-rendered.scss" .Lang (delimit $contents "" | md5) -}}
+
+{{- $style := resources.Get "scss/main.scss" | resources.ExecuteAsTemplate $rendered . | css.Sass $options -}}
 {{- if .Site.Params.enableFingerprint -}}
     {{- $style = $style | resources.Fingerprint -}}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}"

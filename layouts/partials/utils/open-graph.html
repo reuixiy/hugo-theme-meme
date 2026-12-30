@@ -16,11 +16,11 @@
 <meta property="og:description" content="{{ $description }}" />
 <meta property="og:url" content="{{ $.Permalink }}" />
 <meta property="og:site_name" content="{{ $.Site.Title }}" />
-<meta property="og:locale" content="{{ $.Site.Language.Lang }}" />
+<meta property="og:locale" content="{{ $.Site.Language.Name }}" />
 {{- if and hugo.IsMultilingual $.IsTranslated -}}
-    {{- range $.Site.Languages -}}
-        {{ if ne .Lang $.Site.Language.Lang }}
-            <meta property="og:locale:alternate" content="{{ . }}" />
+    {{- range hugo.Sites -}}
+        {{ if ne .Language.Name $.Site.Language.Name }}
+            <meta property="og:locale:alternate" content="{{ .Language.Name }}" />
         {{ end }}
     {{- end -}}
 {{- end -}}

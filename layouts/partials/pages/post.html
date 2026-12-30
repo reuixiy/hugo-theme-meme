@@ -20,7 +20,7 @@
             {{ end }}
 
             {{ if .Site.Params.displayPostDescription }}
-                {{ with .Params.description }}
+                {{ with .Description }}
                     {{- $raw := . -}}
                     <div class="post-description p-summary">{{ partial "utils/markdownify.html" (dict "$" $ "raw" $raw "isContent" false) }}</div>
                 {{ end }}
