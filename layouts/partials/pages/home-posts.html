@@ -17,7 +17,10 @@
                 <summary class="summary p-summary">
                     {{ partial "utils/summary.html" . }}
                 </summary>
-                {{ if or .Truncated .Params.summary }}
+                {{- /* A summary set in front matter differs from the content without being truncated */ -}}
+                {{- $summaryText := delimit (findRE `\S+` (plainify (string .Summary))) " " -}}
+                {{- $contentText := delimit (findRE `\S+` (plainify (string .Content))) " " }}
+                {{ if or .Truncated (ne $summaryText $contentText) }}
                     <div class="read-more-container">
                         <a href="{{ .RelPermalink }}" class="read-more-link">{{ i18n "readMore" }} »</a>
                     </div>
