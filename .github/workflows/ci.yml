@@ -25,7 +25,7 @@ jobs:
           mkdir -p themes/meme
 
       - name: 'Check out MemE into themes/meme folder'
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           path: hugoBasicExample/themes/meme
 
@@ -36,7 +36,7 @@ jobs:
           cp themes/meme/exampleSite/config.toml .
 
       - name: 'Install Hugo'
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: latest
           extended: true
@@ -50,7 +50,7 @@ jobs:
           hugo --gc --minify --cleanDestinationDir --baseURL="https://io-oi.me/hugo-theme-meme/"
 
       - name: 'Deploy to GitHub Pages'
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: hugoBasicExample/public
